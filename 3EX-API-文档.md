@@ -32,8 +32,8 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
 行情是一个完全公开的api，当前只提供了WebSocket的api。在使用前请引用"Int64.js"和3exSDK.js"文件
 下方例子提供以下API
 ###  订阅特定币种信息
-`<script type="text/JavaScript" src="Int64.js"></script>`
-    
+
+    <script type="text/JavaScript" src="Int64.js"></script>
     <script type="text/javascript" src="3exSDK.js"></script>
     <script *ype  ="text/javascript">
     sdk = new threeExSDK({ 
@@ -45,13 +45,47 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
  					//market: 市场名称
 					//coin:	币种名称
 					//
-  					//订阅成功后,下发该币种的挂单数据,成交数据,当前币种24小时市场统计数据,当前币种法币价值
+  					//订阅成功后,下发该币种的挂单数据,成交数据,当前币种24小时市场统计数据
+
+     //获取到挂单数据
+     fn.MarketOrder=function(res){
+		console.info("挂单数据:",res);
+		/*{
+			"n":"市场名:币种名",
+			"b":[[价格,数量]],	//买单数组
+			"s":[[价格,数量]		//卖单数组
+			]
+			}*/
+	};
+
+     //获取到成交数据
+     fn.MatchSuccessInfo=function(res){
+		console.info("成交数据:",res);
+		/*
+		[
+			[
+				价格,
+				数量,
+				时间戳,
+				买卖类型(1买2卖)
+			]
+		]
+		*/
+	};
+
+
+    //当前币种24小时市场统计
+    fn.MarketWatch24HoursData=function(res){
+		console.log("当前币种24小时市场统计:",res);
+		/*
+		[最高价,最低价,成交量,涨跌百分比,显示名称,最新价, 人民币价值,美金价格,比特币价值]
+		*/ 
+	};
     </script>
 
 ### 订阅特定职场所有币种24小时信息
 
-`<script type="text/JavaScript" src="Int64.js"></script>`
-    
+    <script type="text/JavaScript" src="Int64.js"></script>
     <script type="text/javascript" src="3exSDK.js"></script>
     <script *ype  ="text/javascript">
     sdk = new threeExSDK({ 
@@ -66,8 +100,8 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
     </script>
 
 ### 获取K线信息
-`<script type="text/JavaScript" src="Int64.js"></script>`
-    
+
+    <script type="text/JavaScript" src="Int64.js"></script>
     <script type="text/javascript" src="3exSDK.js"></script>
     <script *ype  ="text/javascript">
     sdk = new threeExSDK({ 
