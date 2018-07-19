@@ -129,8 +129,8 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
     </script>	
 
 ### 获取挂单数据
-`<script type="text/JavaScript" src="Int64.js"></script>`
-    
+
+    <script type="text/JavaScript" src="Int64.js"></script>
     <script type="text/javascript" src="3exSDK.js"></script>
     <script *ype  ="text/javascript">
     sdk = new threeExSDK({ 
