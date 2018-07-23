@@ -247,11 +247,11 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
 
 `order 接口入参
 {
-  Price     单价
-  Count     数量
-  Market    市场
-  Coin      币种
-  Type enum (1,2)1买2卖
+  price     单价
+  count     数量
+  market    市场
+  coin      币种
+  type enum (1,2)1买2卖
 }
 `
 
@@ -259,43 +259,34 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
 
 `priceorder 接口入参
 {
-Market    市场
-Coin      币种
-Type enum (1,2)1买2卖
-Amount    总量
+market    市场
+coin      币种
+type enum (1,2)1买2卖
+amount    总量
 }
 `
-### repealorder 撤销订单 
 
-`priceorder 接口入参
-{
-Market    市场
-Coin      币种
-Type enum (1,2)1买2卖
-Amount    总量
-}
-`
 ### orderlist 订单列表
 
-`Orderlist 接口入参
+`orderlist 接口入参
 {
-Market    市场
-Coin      币种
+market    市场
+coin      币种
 }
 `
 ### ordersuccesslist 成交订单列表
-`Ordersuccesslist 接口入参
+`ordersuccesslist 接口入参
 {
-Page      页码
-Offset    需要获取的行数
-Market    市场 （非必传）
-Coin      币种（非必传）
-Type enum (1,2)1买2卖（非必传）
+page      页码
+offset    需要获取的行数
+market    市场 （非必传）
+coin      币种（非必传）
+type enum (1,2)1买2卖（非必传）
 }
 `
 ### repealorder 撤销订单
 
-`Repealorder 接口入参
+`repealorder 接口入参
 {
 m_id       订单id
 }
