@@ -126,38 +126,7 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
 						//time: k线结束时间戳 0:当前时间
 						//
 						//返回k线信息
-    </script>	
-
-### 获取挂单数据
-
-    <script type="text/JavaScript" src="Int64.js"></script>
-    <script type="text/javascript" src="3exSDK.js"></script>
-    <script *ype  ="text/javascript">
-    sdk = new threeExSDK({ 
-    host : "wss://marketinfo.3ex.com/", 
-    });  
-    sdk.connect();    
-	fn.MarketOrder=function(res){
-		console.info("挂单数据:",res);
-		/*{
-			"n":"市场名:币种名",
-			"b":[[价格,数量]],	//买单数组
-			"s":[[价格,数量]		//卖单数组
-			]
-			}*/
-	};
-
-    //获取得K线信息
-    sdk.klineInfo('USDT', 'BTC', 2, 1, 0); 	//获取k线信息
-						//参数
-						//market: 市场名称
-						//market: 市场名称
-						//coin:	币种名称
-						//type: k线类型 1:分时图, 2:分钟线, 3:小时线, 4:日线 , 5:周线
-						//offset: k线跨度 分钟线(1,5,15,30), 小时线(1,2,4,6,12), 日线和周线(1)
-						//time: k线结束时间戳 0:当前时间
-						//
-						//返回k线信息
+  
     //当前分钟K线
     fn.MarketKLineCurrent=function(res){
 		console.log("当前分钟k线:",res);
