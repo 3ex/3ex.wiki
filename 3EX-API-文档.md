@@ -69,16 +69,21 @@ type : `1`
 
 
 # 说明
+
 method：调用方法
+
 timestamp：时间戳，需要和服务器之间的时间相差小于20秒
+
 所有的参数链接，都为小写字母
 # 公开接口
 ### 查询服务器时间
 
 `https://api.3ex.com/api/getservertime`
+
 ### 查询可用交易对
 
-`https://api.3ex.com/api/ pairlist`
+`https://api.3ex.com/api/pairlist`
+
 # 行情
 
 行情是一个完全公开的api，当前只提供了WebSocket的api。WebSocket协议是基于TCP的一种新的网络协议。它实现了客户端与服务器之间在单个 tcp 连接上的全双工通信，由服务器主动发送信息给客户端，减少了频繁的身份验证等不必要的开销。服务器不再是被动的接到客户端的请求后才返回数据，而是有了新数据后主动推送给客户端。WebSocket 只支持行情查询，交易接口将在后续提供.
@@ -297,53 +302,60 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
 3EX的API请求，除公开的API外都需要使用APIkey 以及 使用secret签名生成的Token
 ### order 普通挂单 
 
-`order 接口入参
-{
-  price     单价
-  count     数量
-  market    市场
-  coin      币种
-  type enum (1,2)1买2卖
-}
-`
+order 接口入参
+
+  `price     单价`
+
+  `count     数量`
+
+  `market    市场`
+
+  `coin      币种`
+
+  `type enum (1,2)1买2卖`
 
 ### priceorder 限价挂单
 
-`priceorder 接口入参
-{
-market    市场
-coin      币种
-type enum (1,2)1买2卖
-amount    总量
-}
-`
+priceorder 接口入参
+
+`market    市场`
+
+`coin      币种`
+
+`type enum (1,2)1买2卖`
+
+`amount    总量`
 
 ### orderlist 订单列表
 
-`orderlist 接口入参
-{
-market    市场
-coin      币种
-}
-`
+orderlist 接口入参
+
+  `market  :  市场`
+
+  `coin  :  币种`
+
+
 ### ordersuccesslist 成交订单列表
-`ordersuccesslist 接口入参
-{
-page      页码
-offset    需要获取的行数
-market    市场 （非必传）
-coin      币种（非必传）
-type enum (1,2)1买2卖（非必传）
-}
-`
+ordersuccesslist 接口入参
+
+`page      页码`
+
+`offset    需要获取的行数`
+
+`market    市场 （非必传）`
+
+`coin      币种（非必传）`
+
+`type enum (1,2)1买2卖（非必传）`
+
+
 ### repealorder 撤销订单
 
-`repealorder 接口入参
-{
-m_id       订单id
-}
-`
+repealorder 接口入参
+
+`m_id   ：  订单id`
+
 ### getbalance 获取余额信息
 
 `getbalance 接口入参`
-
+不需要其他参数
