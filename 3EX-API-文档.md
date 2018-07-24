@@ -91,7 +91,7 @@ timestamp：时间戳，需要和服务器之间的时间相差小于20秒
 # 请求与订阅说明
 ## 1.访问地址
 
-行情请求地址为：wss://marketinf.3ex.com
+行情请求地址为：wss://marketinfo.3ex.com
 
 ## 2.数据包描述:
 
