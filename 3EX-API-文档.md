@@ -32,6 +32,42 @@
 完整请求URI:
 
 `https://api.3ex.com/api/{method}?apikey={apikey}&timestamp={timestamp}&parameters&token={token}`
+
+# 例子
+
+请求挂单接口
+
+method : `order` 
+
+api key : `u2CBrhpnMBKhfGAsWvCw`
+
+api secret : `TVE63QUT8JJE8YRZHO7TZHPFCZUVVNXZ5JZGEIJJ`
+
+timestamp : `1532424365`
+
+market : `BTC`
+
+coin : `ETH`
+
+price : `0.05873`
+
+count : `1.173`
+
+type : `1`
+
+得到 `QUERY_STRING`
+
+`/api/order?apikey=u2CBrhpnMBKhfGAsWvCw&timestamp=1532424365&market=btc&coin=eth&price=0.05873&count=1.173&type=1`
+
+`MD5(QUERY_STRING + api secret)`得到 `token`
+
+3db176fc607995309ed95fe6562d93da
+
+得到完成`REQUEST_URI`
+
+`https://api.3ex.com/api/order?apikey=u2CBrhpnMBKhfGAsWvCw&timestamp=1532424365&market=btc&coin=eth&price=0.05873&count=1.173&type=1&token=3db176fc607995309ed95fe6562d93da`
+
+
 # 说明
 method：调用方法
 timestamp：时间戳，需要和服务器之间的时间相差小于20秒
