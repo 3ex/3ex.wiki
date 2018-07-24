@@ -1,21 +1,37 @@
 # 介绍
 通过了解以下信息，您可以使用3EX提供的API来接入交易平台进行操作
 # 认证
+访问需验证身份的接口需要：
+
 3EX使用API key 和 API secret 进行验证，请访问用户中心申请API key 和 API secret
-3EX的API请求，除公开的API外都需要使用APIkey 以及 使用secret签名生成的Token
+
+并使用API secret对传递`QUERY_STRING`进行签名。
 # 访问限制
 每秒10次
-# Token/secret签名
-例子：
-下方为对一个非公开的接口请求的例子
+# HTTP接口method列表
+
+深色字体method表示接口提供给公网不需API key 与 API secret 签名 TOKEN 验证
+> * _order 限价挂单_
+> * _orderlist 委托订单列表_
+> * _priceorder 市价挂单_
+> * _repealorder 撤销挂单_
+> * _getbalance 获取用户余额_
+> * _ordersuccesslist 成功交易列表_
+> * **getservertime 获取服务器时间戳**
+> * **pairlist 交易对列表**
+> * **coinlist 币种列表**
+
+# 定义与Token签名方式
+
+`HOST`: `https://api.3ex.com`
+
+`QUERY_STRING`: `/api/{method}?apikey={apikey}&timestamp={timestamp}&parameters`
+
+`Token `: `MD5(QUERY_STRING + API secret)`
+
+完整请求URI:
 
 `https://api.3ex.com/api/{method}?apikey={apikey}&timestamp={timestamp}&parameters&token={token}`
-
-然后需要对
-
-`/api/{method}?apikey={apikey}&timestamp={timestamp}&parameters   +  API secret`
-
-这部分进行MD5加密1次从而得到token
 # 说明
 method：调用方法
 timestamp：时间戳，需要和服务器之间的时间相差小于20秒
