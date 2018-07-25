@@ -221,3 +221,6 @@
 	};
     </script>	
 
+# 3ex-Websocket-sdk
+
+用户可在 https://github.com/3ex/3ex.git 下载Javasript Websocket sdk参考使用。
