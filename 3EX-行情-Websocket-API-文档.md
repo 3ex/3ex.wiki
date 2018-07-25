@@ -11,13 +11,13 @@
 ## 2.数据包描述:
 
 	数据会以2进制流方式传输, 每次上行及下行数据都包含一个特定包头格式:
-		uint32	pkglength;		
-		uint32	uri;		
-		uint16  reserved;
+		4字节 uint32 pkglength(包体总长度);		
+		4字节 uint32	uri(请求的命令ID);		
+		2字节 uint16  reserved(预留2字节);
 
 	pkglength:包尺寸(4字节),是指发送的数据包的总长度
 	url:命令id(4字节)
-		
+   		
     protocol.uri = {
     PMarketPing_uri		: 6553601,	//心跳
     PMarketSubInfo_uri	: 6553602,	//请求订阅某市场的某币种
