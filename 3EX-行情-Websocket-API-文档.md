@@ -17,19 +17,20 @@
 
 	pkglength:包尺寸(4字节),是指发送的数据包的总长度
 	url:命令id(4字节)
-   		
-    protocol.uri = {
-    PMarketPing_uri		: 6553601,	//心跳
-    PMarketSubInfo_uri	: 6553602,	//请求订阅某市场的某币种
-    PMatchSuccessInfo_uri	: 6553603,	//下发的成交信息
-    PMarketOrder_uri		: 6553604,	//下发的挂单数据
-    PMarket24HoursData_uri	: 6553605,	//下发的24小时币种变化
-    PMarketKLine_uri			: 6553606,	//请求k线
-    PMarketKLineRes_uri		: 6553607,	//返回k线数据
-    PMarketKLineCurrent_uri	: 6553608,	//当前分钟k线变化
-    PMarketOptional_uri		: 6553609,	//请求24小时币种变化
-    PMarketWatch24HoursData_uri : 6553610, //当前订阅的市场币种的24小时数据
+
+### 命令ID列表    
+    用户主动发送的上行命令ID列表	
+     {
+    心跳请求命令ID		: 6553601,	//
+    请求订阅某市场的某币种命令ID: 6553602,	//
+    
+    请求k线命令ID : 6553606,	//
+    返回k线数据命令D : 6553607,	//
+    当前分钟k线变化命令ID : 6553608,	//
+    请求24小时币种变化命令ID : 6553609,	//
+    当前订阅的市场币种的24小时数据命令ID : 6553610, //
     };
+
 
     reserved:保留字段(2字节)
 
